@@ -531,7 +531,36 @@ const DECKS = [
     ]
   },
   {
-    id: "capstone-w8", title: "Capstone questions", sub: "Practice for Thu–Fri", kind: "question",
+    id: "review-l2", title: "Level 2 review", sub: "The big ideas, Week 1 to the capstone", kind: "word",
+    cards: [
+      { term: "add · commit · push", tag: "Week 1 · Git", meaning: "`add` picks the changes. `commit` makes a save point on your computer. `push` sends your save points to GitHub.", example: "git add .\ngit commit -m \"Challenge A: products from data\"\ngit push" },
+      { term: "GitHub Pages", tag: "Week 1 · Git", meaning: "Turns your repo into a live website. Every push updates it after a minute or two.", example: "https://YOUR-USERNAME.github.io/capstone-site/" },
+      { term: "Jump link", tag: "Week 2 · HTML", meaning: "A link to a part of the same page. The `#` in the `href` points at an `id`, spelled exactly the same.", example: "<a href=\"#hours\">Hours</a>\n<article id=\"hours\">…</article>" },
+      { term: "Semantic HTML", tag: "Week 2 · HTML", meaning: "Tags that say what each part of the page is for, instead of `div` everywhere.", example: "<header>  <nav>  <main>  <section>  <article>  <footer>" },
+      { term: "Label", tag: "Week 2 · Forms", meaning: "Text that says what to type. The label's `for` matches the input's `id`, so clicking the label puts the cursor in the box.", example: "<label for=\"question\">Your question</label>\n<input id=\"question\" type=\"text\">" },
+      { term: "Array index", tag: "Week 3 · JavaScript", meaning: "Every item in an array has a number. Counting starts at 0.", example: "const menu = [\"taco\", \"burrito\", \"nachos\"];\nmenu[0]   →  \"taco\"\nmenu[1]   →  \"burrito\"" },
+      { term: "Object", tag: "Week 3 · JavaScript", meaning: "One thing with details. Each detail is a name, a colon and a value. Read it with a dot.", example: "const product = { name: \"Cold brew\", price: 5 };\nproduct.name   →  \"Cold brew\"" },
+      { term: "`JSON.parse` vs `JSON.stringify`", tag: "Week 3 · JSON", meaning: "`parse` turns JSON text into data you can use. `stringify` turns data into text, ready to save or send.", example: "JSON.parse('{\"price\": 5}')   →  { price: 5 }\nJSON.stringify({ price: 5 })  →  '{\"price\":5}'" },
+      { term: "`createElement` + `appendChild`", tag: "Week 4 · The page", meaning: "Make an element, fill it, then put it on the page. Until `appendChild`, it's only in JavaScript.", example: "const card = document.createElement(\"article\");\ncard.textContent = \"Cold brew\";\nproductGrid.appendChild(card);" },
+      { term: "`forEach`", tag: "Week 4 · Loops", meaning: "Runs the same code once for each item in an array, and hands you the item.", example: "products.forEach(function (product) {\n  console.log(product.name);\n});" },
+      { term: "Click event", tag: "Week 4 · Events", meaning: "Tells the page: when this is clicked, run this function.", example: "askButton.addEventListener(\"click\", askUs);" },
+      { term: "`fetch` + `await`", tag: "Week 5 · APIs", meaning: "`fetch` asks a server for something. `await` waits for the answer before the next line runs.", example: "const response = await fetch(url);\nconst data = await response.json();" },
+      { term: "GET vs POST", tag: "Week 5 · APIs", meaning: "GET asks for data. POST sends data, in a body. Your chatbot sends its question with POST.", example: "GET   →  weather, TV shows, characters\nPOST  →  your chatbot question" },
+      { term: "Status codes", tag: "Week 5 · APIs", meaning: "A number that says how the request went. `response.ok` is true for the 200s.", example: "200  OK\n404  not found\n400  bad request\n503  too busy, try again" },
+      { term: "Template literal", tag: "Week 6 · Strings", meaning: "A string in backticks. `${ }` puts a value inside it. It can also go over many lines, like your system prompt.", example: "`Found ${count} shows for \"${search}\"`" },
+      { term: "`filter` · `map` · `reduce`", tag: "Week 6 · Arrays", meaning: "`filter` keeps only the items that pass a test. `map` changes each one. `reduce` adds them up into one value.", example: "products.filter(p => p.price < 10)\nproducts.map(p => p.name)\nproducts.reduce((total, p) => total + p.price, 0)" },
+      { term: "API key safety", tag: "Week 6 · Keys", meaning: "A key is a password for an API. Never put it in your page or your repo: anyone can read them.", example: "✅ Render environment variable\n❌ script.js, README, any commit" },
+      { term: "`classList`", tag: "Week 6 · The page", meaning: "Adds, removes or switches a class on an element, so its look changes.", example: "card.classList.add(\"ring-2\");\nbody.classList.toggle(\"dark\");" },
+      { term: "`localStorage`", tag: "Week 7 · Saving", meaning: "Saves text in the browser, so it's still there after a refresh. Arrays need `JSON.stringify` to save and `JSON.parse` to load.", example: "localStorage.setItem(\"myList\", JSON.stringify(myList));\nmyList = JSON.parse(localStorage.getItem(\"myList\"));" },
+      { term: "Tailwind breakpoints", tag: "Week 7 · Tailwind", meaning: "No prefix = every size (mobile first). `sm:`, `md:`, `lg:` mean \"from this width and up\".", example: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" },
+      { term: "proxy-key", tag: "Week 7 · Keys", meaning: "Your small server on Render. It keeps your Gemini key secret and passes questions to Gemini for your page.", example: "https://your-proxy.onrender.com/chat" },
+      { term: "Page → proxy → AI → back", tag: "Capstone", meaning: "Your page POSTs the question to proxy-key. proxy-key adds the key and asks Gemini. Only the answer comes back.", example: "body: JSON.stringify({ system: systemPrompt, message: question })\n…\naddMessage(\"bot\", data.reply);" },
+      { term: "System prompt", tag: "Capstone", meaning: "Rules the AI reads before every question. The user never sees it. It keeps your bot talking only about your business.", example: "Only answer questions about Bayou Brew.\nNever make up products, prices or times." },
+      { term: "Loading + error messages", tag: "Capstone", meaning: "Tell the user what's happening: Thinking... while waiting, and a friendly message if it fails.", example: "statusText.textContent = \"Thinking...\";\n…\n} catch (error) {\n  statusText.textContent = \"Can't reach our helper right now.\";\n}" }
+    ]
+  },
+  {
+    id: "capstone-w8", title: "Capstone questions", sub: "Practice for Friday, Demo Day", kind: "question",
     cards: [
       { tag: "1 · Your page", q: "Walk me through your page, top to bottom.",
         points: ["The header with my name and a nav. The links jump to each section's `id`.", "Products in cards in a grid, then hours and location.", "The chat section, then the footer."],
@@ -704,4 +733,5 @@ if (!DECKS.some((d) => d.id === start)) {
 }
 setDeck(start, !!location.hash);
 </script>
+
 </body></html>
