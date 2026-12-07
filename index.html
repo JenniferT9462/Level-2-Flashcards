@@ -76,6 +76,12 @@ header p { margin: 0; color: var(--ink-soft); max-width: 60ch; }
 .deck[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .deck[aria-pressed="true"] span { color: var(--accent-ink); opacity: 0.85; }
 .deck:hover:not([aria-pressed="true"]) { border-color: var(--accent); }
+.deck-group { flex-basis: 100%; margin: 6px 0 -2px; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.deck-group:first-child { margin-top: 0; }
+
+/* Kahoot cards: the 4 choices on the front, the answer on the back */
+.choices { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: 1.02rem; }
+.answer { font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 4.6vw, 1.7rem); line-height: 1.25; margin: 0; color: var(--accent); overflow-wrap: anywhere; }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .count { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
@@ -150,7 +156,7 @@ footer p { margin: 0 0 6px; }
   <header>
     <div class="eyebrow">CodeX · Level 2</div>
     <h1>Level 2 Flashcards</h1>
-    <p>The words from each week, plus practice questions for the badge interview. Answer out loud before you flip. Saying it is the practice.</p>
+    <p>The words from each week, practice questions for interviews and the capstone, and this week's Kahoot! questions. Answer out loud before you flip. Saying it is the practice.</p>
   </header>
 
   <div class="decks" id="decks" role="group" aria-label="Choose a deck"></div>
@@ -190,6 +196,49 @@ footer p { margin: 0 0 6px; }
 <script>
 // `text` in any field becomes inline code.
 const DECKS = [
+  // ===== Kahoot! flashcards: one deck per day this week (group: "kahoot"). Same questions as that night's Kahoot. =====
+  {
+    id: "kahoot-mon", group: "kahoot", title: "Monday Kahoot", sub: "Level 2 review", kind: "kahoot",
+    cards: [
+      { tag: "Week 1 · Git", q: "What does `git push` do?",
+        choices: ["Saves the file in VS Code", "Picks which changes go in the save point", "Sends your commits to GitHub", "Deletes your old commits"],
+        answer: "Sends your commits to GitHub", why: "`add` picks, `commit` saves, `push` sends. This week: one commit for each challenge." },
+      { tag: "Week 2 · HTML", q: "A nav link says `href=\"#hours\"`. Where does it jump to?",
+        choices: ["The element with `id=\"hours\"`", "The element with `class=\"hours\"`", "A file called `hours.html`", "The `<hours>` tag"],
+        answer: "The element with `id=\"hours\"`", why: "The `#` points at an `id`, spelled exactly the same. That's your capstone nav." },
+      { tag: "Week 3 · Arrays", q: "What is `menu[1]`?", code: "const menu = [\"taco\", \"burrito\", \"nachos\"];",
+        choices: ["\"taco\"", "\"burrito\"", "\"nachos\"", "undefined"],
+        answer: "\"burrito\"", why: "Counting starts at 0. `menu[0]` is \"taco\"." },
+      { tag: "Week 3 · JSON", q: "Which one turns JSON text into data you can use?",
+        choices: ["`JSON.stringify`", "`console.log`", "`textContent`", "`JSON.parse`"],
+        answer: "`JSON.parse`", why: "`parse`: text to data. `stringify`: data to text. You use both in Challenge F." },
+      { tag: "Week 4 · The page", q: "You made a card with `createElement`. Which line puts it on the page?",
+        choices: ["`card.textContent = \"Taco\";`", "`document.createElement(\"div\");`", "`productGrid.appendChild(card);`", "`card.className = \"card\";`"],
+        answer: "`productGrid.appendChild(card);`", why: "Make it, fill it, then `appendChild`. Until then it's only in JavaScript, not on the page." },
+      { tag: "Week 5 · APIs", q: "Your chatbot SENDS a question to a server. Which method is that?",
+        choices: ["POST", "GET", "DELETE", "LINK"],
+        answer: "POST", why: "GET asks for data. POST sends data. Your chatbot uses POST." },
+      { tag: "Week 6 · Strings", q: "Which quote mark lets you put `${name}` inside a string?",
+        choices: ["\" (double quote)", "' (single quote)", "` (backtick)", "Any of them"],
+        answer: "` (backtick)", why: "Backticks make a template literal. Your system prompt is one big template literal." },
+      { tag: "Week 6 · Arrays", q: "Which method keeps ONLY the items that pass a test?",
+        choices: ["`map`", "`forEach`", "`reduce`", "`filter`"],
+        answer: "`filter`", why: "`filter` keeps some, `map` changes each one, `reduce` adds them up. `filter` is Challenge B." },
+      { tag: "Week 6 · Keys", q: "True or false: it's OK to put your Gemini key in `script.js` if nobody visits your site.",
+        choices: ["True", "False"],
+        answer: "False", why: "Your repo is public. Anyone can read `script.js`. The key only lives on Render." },
+      { tag: "Week 7 · Tailwind", q: "Which Tailwind class gives 4 columns only on large screens?",
+        choices: ["`grid-cols-4`", "`lg:grid-cols-4`", "`col-lg-3`", "`grid-lg-4`"],
+        answer: "`lg:grid-cols-4`", why: "`lg:` means from large up. `col-lg-3` is Bootstrap: never on a Tailwind page." },
+      { tag: "Week 7 · Saving", q: "Which line saves your list so it's still there after a refresh?",
+        choices: ["`localStorage.getItem(\"myList\")`", "`localStorage.setItem(\"myList\", JSON.stringify(myList))`", "`console.log(JSON.stringify(myList))`", "`localStorage.setItem(\"myList\", myList.length)`"],
+        answer: "`localStorage.setItem(\"myList\", JSON.stringify(myList))`", why: "`localStorage` only holds text, so `JSON.stringify` first. That's Challenge F." },
+      { tag: "Capstone", q: "Someone asks your chatbot a question. Where does your page send it first?",
+        choices: ["Straight to Gemini", "To GitHub", "To localStorage", "To your proxy-key on Render"],
+        answer: "To your proxy-key on Render", why: "Page, then proxy, then AI, then back. You'll explain that on Friday." }
+    ]
+  },
+  // ===== Weekly decks =====
   {
     id: "words-w1", title: "Week 1 words", sub: "Git, GitHub, first page", kind: "word",
     cards: [
@@ -644,7 +693,15 @@ function setDeck(id, keepHash) {
   render();
 }
 
+const kahootChoices = (c) =>
+  `${c.code ? `<pre class="example">${esc(c.code)}</pre>` : ""}<ol class="choices">${c.choices.map((x) => `<li>${fmt(x)}</li>`).join("")}</ol>`;
+
 function frontHTML(c) {
+  if (deck.kind === "kahoot") {
+    return `<div class="face-top"><span class="tag">${esc(c.tag)}</span><span class="side">Kahoot!</span></div>
+      <div class="front-main"><p class="question">${fmt(c.q)}</p>${kahootChoices(c)}</div>
+      <span class="hint">Pick your answer, then flip.</span>`;
+  }
   if (deck.kind === "word") {
     return `<div class="face-top"><span class="tag">${esc(c.tag)}</span><span class="side">Word</span></div>
       <div class="front-main"><p class="term">${fmt(c.term)}</p></div>
@@ -656,6 +713,11 @@ function frontHTML(c) {
 }
 
 function backHTML(c) {
+  if (deck.kind === "kahoot") {
+    return `<div class="face-top"><span class="tag">${esc(c.tag)}</span><span class="side">Answer</span></div>
+      <p class="answer">✓ ${fmt(c.answer)}</p>
+      <p class="show"><strong>Why:</strong> ${fmt(c.why)}</p>`;
+  }
   if (deck.kind === "word") {
     return `<div class="face-top"><span class="tag">${fmt(c.term)}</span><span class="side">Meaning</span></div>
       <p class="meaning">${fmt(c.meaning)}</p>
@@ -667,9 +729,13 @@ function backHTML(c) {
 }
 
 function render() {
-  $("decks").innerHTML = DECKS.map((d) =>
-    `<button class="deck" type="button" data-id="${d.id}" aria-pressed="${d.id === deck.id}"><b>${esc(d.title)}</b><span>${esc(d.sub)} · ${d.cards.length} cards</span></button>`
-  ).join("");
+  const deckButton = (d) =>
+    `<button class="deck" type="button" data-id="${d.id}" aria-pressed="${d.id === deck.id}"><b>${esc(d.title)}</b><span>${esc(d.sub)} · ${d.cards.length} cards</span></button>`;
+  const kahootDecks = DECKS.filter((d) => d.group === "kahoot");
+  const weekDecks = DECKS.filter((d) => d.group !== "kahoot");
+  $("decks").innerHTML =
+    (kahootDecks.length ? `<p class="deck-group">Kahoot! flashcards · this week</p>${kahootDecks.map(deckButton).join("")}` : "") +
+    `<p class="deck-group">Words and practice questions</p>${weekDecks.map(deckButton).join("")}`;
   $("listToggle").setAttribute("aria-pressed", String(listView));
   $("listToggle").textContent = listView ? "Back to flashcards" : "See all cards";
   $("shuffle").hidden = listView;
@@ -679,7 +745,9 @@ function render() {
   if (listView) {
     $("count").textContent = `${deck.cards.length} cards`;
     $("list").innerHTML = deck.cards.map((c) =>
-      `<article class="row">${deck.kind === "word"
+      `<article class="row">${deck.kind === "kahoot"
+        ? `<span class="tag">${esc(c.tag)}</span><p class="question">${fmt(c.q)}</p>${kahootChoices(c)}<p class="answer">✓ ${fmt(c.answer)}</p><p class="show"><strong>Why:</strong> ${fmt(c.why)}</p>`
+        : deck.kind === "word"
         ? `<p class="term">${fmt(c.term)}</p><p class="meaning">${fmt(c.meaning)}</p><pre class="example">${esc(c.example)}</pre>`
         : `<span class="tag">${esc(c.tag)}</span><p class="question">${fmt(c.q)}</p><ul class="points">${c.points.map((p) => `<li>${fmt(p)}</li>`).join("")}</ul><p class="show"><strong>Show it:</strong> ${fmt(c.show)}</p>`
       }</article>`).join("");
