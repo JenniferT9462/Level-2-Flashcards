@@ -604,7 +604,7 @@ const DECKS = [
       { term: "Tailwind breakpoints", tag: "Week 7 · Tailwind", meaning: "No prefix = every size (mobile first). `sm:`, `md:`, `lg:` mean \"from this width and up\".", example: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" },
       { term: "proxy-key", tag: "Week 7 · Keys", meaning: "Your small server on Render. It keeps your Gemini key secret and passes questions to Gemini for your page.", example: "https://your-proxy.onrender.com/chat" },
       { term: "Page → proxy → AI → back", tag: "Capstone", meaning: "Your page POSTs the question to proxy-key. proxy-key adds the key and asks Gemini. Only the answer comes back.", example: "body: JSON.stringify({ system: systemPrompt, message: question })\n…\naddMessage(\"bot\", data.reply);" },
-      { term: "System prompt", tag: "Capstone", meaning: "Rules the AI reads before every question. The user never sees it. It keeps your bot talking only about your business.", example: "Only answer questions about Bayou Brew.\nNever make up products, prices or times." },
+      { term: "System prompt", tag: "Capstone", meaning: "Rules the AI reads before every question. The user never sees it. It keeps your bot talking only about your business.", example: "Only answer questions about Bluebonnet Art Studio.\nNever make up products, prices or times." },
       { term: "Loading + error messages", tag: "Capstone", meaning: "Tell the user what's happening: Thinking... while waiting, and a friendly message if it fails.", example: "statusText.textContent = \"Thinking...\";\n…\n} catch (error) {\n  statusText.textContent = \"Can't reach our helper right now.\";\n}" }
     ]
   },
